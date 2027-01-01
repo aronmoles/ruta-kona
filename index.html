@@ -359,7 +359,7 @@ function draw(){
   why(c,r,z);charts();mapIt(stops);
 }
 function why(c,r,z){const f=o=>Core.energy(c,r,z,S.wx,S.t0,S.tAt,o).E.at(-1),all=S.en.E.at(-1);
-  const X=[['Si fuera llano, a 23 °C y sin viento',f({flat:1,mild:1,calm:1})],['Por los desniveles',all-f({flat:1})],['Por la temperatura y la lluvia',all-f({mild:1})],['Por el viento',all-f({calm:1})]],m=Math.max(...X.map(x=>Math.abs(x[1])),1);
+  const X=[['Si fuera llano, a 23 °C y sin viento',f({flat:1,mild:1,calm:1})],['Por los desniveles y la altitud',all-f({flat:1})],['Por la temperatura y la lluvia',all-f({mild:1})],['Por el viento',all-f({calm:1})]],m=Math.max(...X.map(x=>Math.abs(x[1])),1);
   $('why').innerHTML=X.map((x,i)=>`<div class="bar"><span>${x[0]}</span><b>${i&&x[1]>=0?'+':''}${nf(x[1],1)} kWh</b><div><u class="${i?'m':''}" style="width:${Math.abs(x[1])/m*100}%"></u></div></div>`).join('')+`<p style="color:var(--soft);font-size:15px">Total: ${nf(all,1)} kWh, ${nf(all/c.cap*100)} % de una batería completa. Un valor negativo es energía que ahorras. Los efectos se solapan, así que no suman exactamente el total.</p>`}
 function charts(){if(!S?.line)return;const{r,z,line}=S;
   const one=(el,A,lo,hi,fill,unit,marks)=>{const W=el.clientWidth||340,H=150,l=46,b=22,x=i=>l+i/r.n*(W-l-8),y=v=>8+(hi-v)/(hi-lo)*(H-b-8),pts=A.map((v,i)=>x(i).toFixed(1)+','+y(v).toFixed(1)).join(' ');
